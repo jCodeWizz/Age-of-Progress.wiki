@@ -1,4 +1,4 @@
-# Modding Age of Progress (AoP)
+# Making a basic mod for Age of Progress (AoP)
 ***
 AoP was made with modding in mind, so hopefully this will be an easy process for you! AoP mods are made in Java and shipped as jars. This tutorial will assume that you have atleast a somewhat basic understanding of Java and will not cover those. // add process of setting up modding environment here //. 
 
