@@ -25,7 +25,6 @@ dependencies: test-mod1,test-2
 
 This `mod.info` file should be located in the root folder of your jar/project. Now that you have your `mod.info` file ready, let's start with Java!
 ***
-## Coding your AoP mod
 ### Creating the Main class.
 Create a normal class somewhere in your project. For this tutorial I'll create a class called `Main` in the package `mod.main`. Now that I know where my Main class is, I'll add this information the `mod.info` file. `main: mod.main.Main` (So basically package + class). Now that we did this, we can continue coding.
 
