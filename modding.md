@@ -4,7 +4,7 @@ AoP was made with modding in mind, so hopefully this will be an easy process for
 
 Now that you're all setup let's start with making a mod. The most basic mod of all will need 2 things, a mod.info file and a Main class, let's start with the first!
 
-### Creating a mod.info file:
+### Creating a mod.info file
 This file will contain basic information about your mod. It has 2 attributes you should fill in and 4 you can leave empty:
 ```
 main: mod.main.Main
@@ -25,7 +25,7 @@ dependencies: test-mod1,test-2
 
 This `mod.info` file should be located in the root folder of your jar/project. Now that you have your `mod.info` file ready, let's start with Java!
 ***
-### Creating the Main class.
+### Creating the Main class
 Create a normal class somewhere in your project. For this tutorial I'll create a class called `Main` in the package `mod.main`. Now that I know where my Main class is, I'll add this information the `mod.info` file. `main: mod.main.Main` (So basically package + class). Now that we did this, we can continue coding.
 
 Make sure your Main class extends `JavaMod`:
