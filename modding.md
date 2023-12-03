@@ -80,7 +80,7 @@ The `EventListener` interface doesn't contain any methods and is just used by Ao
 ```
 @EventCall
 public void onCreateWorld(CreateWorldEvent e) {
-    // world created
+    Logger.log("World created!");
 }
 ```
 Notice the `@EventCall` annotation. This is used by AoP to identify this as an event method. Without this annotation, it will not work. Also notice the `CreateWorldEvent` in the parameters of the method. This is also essential and any event method should always contain only an `dev.codewizz.modding.events.Event` object. Now I'll do the same for the `LoadWorldEvent` so that my class looks like this:
@@ -89,12 +89,39 @@ public class OnOpenWorldEvent implements EventListener {
 
     @EventCall
     public void onCreateWorld(CreateWorldEvent e) {
-        // world created
+        Logger.log("World created!");
     }
 
     @EventCall
     public void onLoadWorld(LoadWorldEvent e) {
-        // world loaded
+        Logger.log("World loaded!");
     }
 ]
 ```
+With the `Event` objects that pass thru with the method we can modify what happens. We can use `e.getWorld()` to get access to the world that is loaded/created for example. Some events can even be cancelled by using `e.cancel()`. This isn't possible for the events that I used though. My event class is finished, but not functional yet! It has to be registered first.
+
+### Registering events
+***
+Event listeners can be registered in the Main class of a mod using the `JavaMod.register()` method. (Note: you can register your Event listeners anywhere and anytime, but this is the recommended way) You'll only need one line to register your Event listener class:
+```
+Registers.registerEvent(ModInfo modinfo, EventListener listener);
+```
+Your Main class already has access to a `ModInfo` object called `info`. This object holds all the information in code that is also in your `mod.info` file. Pass this object in as your first parameter. The second parameter should be a new instance of your EventListener class. It should look like this:
+```
+@Override
+public void register() {
+    Registers.registerEvent(info, new OnOpenWorldEvent());
+}
+```
+After doing this, your mod is ready to go!
+### List of events
+***
+Cancellable Events:
+* AddObjectEvent {GameObject object}
+* SetTileEvent {Cell cell, Tile newTile}
+Other Events:
+* CreateSettlementEvent {Settlement settlement}
+* CreateWorldEvent {World world}
+* HermitJoinEvent {Hermit hermit, Settlement settlement}
+* LoadWorldEvent {World world}
+* RemoveObjectEvent {GameObject object}
