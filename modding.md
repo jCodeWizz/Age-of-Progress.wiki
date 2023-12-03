@@ -114,7 +114,7 @@ public void register() {
 }
 ```
 After doing this, your mod is ready to go!
-### List of events
+# List of events
 ***
 Cancellable Events:
 * AddObjectEvent {GameObject object}
