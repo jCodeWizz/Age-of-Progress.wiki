@@ -27,4 +27,31 @@ This `mod.info` file should be located in the root folder of your jar/project. N
 ***
 ## Coding your AoP mod
 ### Creating the Main class.
+Create a normal class somewhere in your project. For this tutorial I'll create a class called `Main` in the package `mod.main`. Now that I know where my Main class is, I'll add this information the `mod.info` file. `main: mod.main.Main` (So basically package + class). Now that we did this, we can continue coding.
 
+Make sure your Main class extends `JavaMod`:
+```
+public class Main extends JavaMod
+```
+Your IDE should now show some errors, since you should override some of the methods from `JavaMod`. There are 4 methods that you should override. Your IDE might have automatically done this for you. If not, you can do it manually by copying this:
+```
+@Override
+public void onRegister() {
+    // register events, tiles & gameobjects
+}
+
+@Override
+public void onStart() {
+    // called after register and accounts for dependencies
+}
+	
+@Override
+public void onStop() {
+    // called when the game is closed
+}
+
+@Override
+public void update(float dt) {
+    // called every game tick (before rendering)
+}
+```
