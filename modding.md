@@ -66,3 +66,34 @@ Now that your mod is finished, check your `mod.info` again and make sure that yo
 After booting up the game, check the console for your message. If it showed up, congratz! You just made your first AoP mod and can continue to the next chapters for more complicated stuff. If it didn't show up, check if you didn't skip any of the previous steps, every single one is important.
 
 (If you need some extra help you can always join the [discord](https://discord.gg/UFEEWqP98w)!)
+
+# Registering and using events
+***
+AoP has a nice event system in place that will allow you to change the vanilla game. At the bottom of this part will be a lit of all the events, but first we will setup an event listener. Make sure that you followed the last tutorial and that you have a *working* basic mod. 
+
+Create a new Java class, it can be called anything and can be anywhere in the project. I will name mine 'OnOpenWorldEvent'. This class should implement `EventListener (dev.codewizz.modding.events.EventListener)`. It should look something like this:
+```
+public class OnOpenWorldEvent implements EventListener
+```
+The `EventListener` interface doesn't contain any methods and is just used by AoP to identify event classes. So let's add an event to this one! There are 2 events that relate to opening a world in AoP: `CreateWorldEvent` and `LoadWorldEvent`. Let's first add `CreateWorldEvent`:
+```
+@EventCall
+public void onCreateWorld(CreateWorldEvent e) {
+    // world created
+}
+```
+Notice the `@EventCall` annotation. This is used by AoP to identify this as an event method. Without this annotation, it will not work. Also notice the `CreateWorldEvent` in the parameters of the method. This is also essential and any event method should always contain only an `dev.codewizz.modding.events.Event` object. Now I'll do the same for the `LoadWorldEvent` so that my class looks like this:
+```
+public class OnOpenWorldEvent implements EventListener {
+
+    @EventCall
+    public void onCreateWorld(CreateWorldEvent e) {
+        // world created
+    }
+
+    @EventCall
+    public void onLoadWorld(LoadWorldEvent e) {
+        // world loaded
+    }
+]
+```
