@@ -71,6 +71,7 @@ After booting up the game, check the console for your message. If it showed up, 
 ***
 AoP has a nice event system in place that will allow you to change the vanilla game. At the bottom of this part will be a lit of all the events, but first we will setup an event listener. Make sure that you followed the last tutorial and that you have a *working* basic mod. 
 
+### Setting up our Event listener class
 Create a new Java class, it can be called anything and can be anywhere in the project. I will name mine 'OnOpenWorldEvent'. This class should implement `EventListener (dev.codewizz.modding.events.EventListener)`. It should look something like this:
 ```
 public class OnOpenWorldEvent implements EventListener
