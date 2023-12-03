@@ -66,4 +66,4 @@ Now that your mod is finished, check your `mod.info` again and make sure that yo
 
 After booting up the game, check the console for your message. If it showed up, congratz! You just made your first AoP mod and can continue to the next chapters for more complicated stuff. If it didn't show up, check if you didn't skip any of the previous steps, every single one is important.
 
-(If you need some extra help you can always join the [discord](discord.gg/UFEEWqP98w)!)
+(If you need some extra help you can always join the [discord](https://discord.gg/UFEEWqP98w)!)
