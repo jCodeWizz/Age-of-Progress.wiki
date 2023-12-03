@@ -119,6 +119,7 @@ After doing this, your mod is ready to go!
 Cancellable Events:
 * AddObjectEvent {GameObject object}
 * SetTileEvent {Cell cell, Tile newTile}
+
 Other Events:
 * CreateSettlementEvent {Settlement settlement}
 * CreateWorldEvent {World world}
