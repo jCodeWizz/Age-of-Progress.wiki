@@ -55,3 +55,15 @@ public void update(float dt) {
     // called every game tick (before rendering)
 }
 ```
+To test that everything is loading properly, put a print statement in any of these methods. (Note that `onStop()` will only be called after the game is closed). I'll put mine in the `onStart()` method like this:
+```
+@Override
+public void onStart() {
+   Logger.log("Mod started!");
+}
+```
+Now that your mod is finished, check your `mod.info` again and make sure that your `main:` attribute is set correctly and that your `mod-id:` attribute is set to something unique! If you're sure everything is correct, export your mod as a `.jar` file and put it in the mod folder of AoP.
+
+After booting up the game, check the console for your message. If it showed up, congratz! You just made your first AoP mod and can continue to the next chapters for more complicated stuff. If it didn't show up, check if you didn't skip any of the previous steps, every single one is important.
+
+(If you need some extra help you can always join the [discord](discord.gg/UFEEWqP98w)!)
